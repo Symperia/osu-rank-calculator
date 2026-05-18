@@ -9,14 +9,15 @@ def pp_total():
             break
         except ValueError:
             average_pp = input('A number please.')
-    bonus_pp = input('What is your bonus pp? \nIf unknown input "413"')
+    ranked_plays = input('How many ranked plays do you have? \nIf unknown, input "1000"')
     while True:
         try:
-            bonus_pp = int(bonus_pp)
+            ranked_plays = int(ranked_plays)
             break
         except ValueError:
-            bonus_pp = input('A number please.')
+            ranked_plays = input('A number please.')
     #execution
+    bonus_pp = 416.6667 * (1 - 0.995 ** min(ranked_plays, 1000))
     total_pp = average_pp*20
     total_pp = total_pp + bonus_pp
     print("Your total pp is "+str(round(total_pp)))
@@ -32,14 +33,15 @@ def pp_average():
             break
         except ValueError:
             total_pp = input('A number please.')
-    bonus_pp = input('What is your bonus pp? \nIf unknown input "413"')
+    ranked_plays = input('How many ranked plays do you have? \nIf unknown, input "1000"')
     while True:
         try:
-            bonus_pp = int(bonus_pp)
+            ranked_plays = int(ranked_plays)
             break
         except ValueError:
-            bonus_pp = input('A number please.')
+            ranked_plays = input('A number please.')
     # execution
+    bonus_pp = 416.6667 * (1 - 0.995 ** min(ranked_plays, 1000))
     total_pp = total_pp - bonus_pp
     average_pp = total_pp/20
     print("Your average high pp play is " + str(round(average_pp)))
@@ -47,14 +49,14 @@ def pp_average():
 # algorithm
 
 print('Disclaimer: This tool is an approximation and not accurate especially for new players \nTotal pp can be calculated from average high pp play or vice versa')
-answer = input('Do you have an "average" or "total" for pp estimate?').strip().lower()
+answer = input('Do you want an "average" or "total" pp estimate?').strip().lower()
 valid_input = False
 while not valid_input:
     if answer in ['average','avg','a']:
         valid_input = True
-        pp_total()
+        pp_average()
     elif answer in ['total','t']:
         valid_input = True
-        pp_average()
+        pp_total()
     else:
         answer = input('A valid word please.')

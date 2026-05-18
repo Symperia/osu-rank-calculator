@@ -18,5 +18,7 @@ This would define the average score to just be:
 $T=20p_a$  
 Where $p_a$ is defined as the average score needed to be played consistently to reach that total pp.  
 
-
+Bonus pp is calculated using:  
+$T_b=416.6667 * (1 - 0.995 ^ {min(N, 1000)})$  
+Where _N_ is the total of ranked maps, capping at 416.67.
 
