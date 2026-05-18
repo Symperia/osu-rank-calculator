@@ -1,0 +1,6 @@
+[project]
+name = "osu-rank-calculator"
+version = "0.1.0"
+description = "README.md"
+requires-python = ">=3.13"
+dependencies = []
